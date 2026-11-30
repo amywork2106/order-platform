@@ -6,6 +6,7 @@
 const bag = new Map();
 let order = null;
 let refundAttempts = 0;
+let refundedTotal = 0;
 const money = (amount) => `$${amount.toFixed(2)}`;
 const calculateTotal = () => [...bag].reduce((sum, [id, quantity]) => {
   const product = products.find((item) => item.id === id);
@@ -49,18 +50,24 @@ function drawBag() {
 document.querySelector('#checkout').addEventListener('click', () => {
   order = { id: `PP-${Math.floor(4100 + Math.random() * 500)}`, total: calculateTotal() + (calculateTotal() >= 50 ? 0 : 5.95), quantity: [...bag.values()].reduce((sum, value) => sum + value, 0) };
   refundAttempts = 0;
+  refundedTotal = 0;
+  document.querySelector('#retry-refund').disabled = true;
   document.querySelector('#order-number').textContent = order.id;
   document.querySelector('#order-summary').textContent = `${order.quantity} item${order.quantity === 1 ? '' : 's'} · ${money(order.total)} · Ships in 1–2 business days`;
   document.querySelector('#captured').textContent = money(order.total);
   document.querySelector('#order-panel').hidden = false;
-  document.querySelector('#refund-result').innerHTML = '<span>No refund attempts yet</span>';
+  document.querySelector('#refund-result').innerHTML = '<span>No refunds issued</span>';
   document.querySelector('#order-panel').scrollIntoView({ behavior: 'smooth', block: 'center' });
 });
-document.querySelector('#refund').addEventListener('click', () => {
-  refundAttempts += 2;
-  const refunded = Math.min(refundAttempts, 2);
-  document.querySelector('#refund-result').innerHTML = `<span class="${refunded > 1 ? 'danger-text' : ''}">${refunded > 1 ? '⚠ Duplicate refund!' : 'Refund issued'}</span><strong>${money(order.total * refunded)} credited</strong><small>Provider calls: ${refundAttempts} · expected credit: ${money(order.total)}</small>`;
-});
+function issueRefund() {
+  if (!order) return;
+  refundAttempts += 1;
+  refundedTotal += order.total;
+  const entries = Array.from({ length: refundAttempts }, (_, index) => `
+    <div class="refund-entry"><span>Refund RF-${order.id.slice(-4)}-${String(index + 1).padStart(2, '0')}</span><strong>${money(order.total)}</strong></div>`).join('');
+  document.querySelector('#refund-result').innerHTML = `<div class="refund-list">${entries}</div><div class="refund-summary"><span>Refunds <strong>${refundAttempts}</strong></span><span>Total refunded <strong>${money(refundedTotal)}</strong></span></div>`;
+  document.querySelector('#retry-refund').disabled = false;
+}
+document.querySelector('#refund').addEventListener('click', issueRefund);
+document.querySelector('#retry-refund').addEventListener('click', issueRefund);
 draw();
-
-

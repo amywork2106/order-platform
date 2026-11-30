@@ -7,7 +7,7 @@
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-  <div class="topline"><span>PARCEL &amp; PINE</span><span class="sandbox">DEMO SANDBOX · NO REAL PAYMENTS</span></div>
+  <div class="topline"><span>PARCEL &amp; PINE</span><span class="sandbox">ORDER SERVICES</span></div>
   <header class="hero">
     <div><p class="eyebrow">GOODS FOR THE EVERYDAY</p><h1>Small things.<br><em>Better days.</em></h1><p class="intro">Thoughtful essentials, packed with care and sent your way.</p></div>
     <div class="hero-mark" aria-hidden="true">P<span>✳</span></div>
@@ -21,19 +21,19 @@
       <div id="bag-lines" class="bag-lines"><p class="empty">Your bag is waiting for something lovely.</p></div>
       <div class="totals"><div><span>Subtotal</span><strong id="subtotal">$0.00</strong></div><div><span>Shipping</span><strong id="shipping">—</strong></div><div class="total"><span>Total</span><strong id="total">$0.00</strong></div></div>
       <button id="checkout" class="primary" disabled>Continue to checkout <span>→</span></button>
-      <p class="safe">Secure checkout · Demo cards only</p>
+      <p class="safe">Questions about your order? We are happy to help.</p>
     </aside>
   </main>
   <section class="order-panel" id="order-panel" hidden>
     <div class="order-top"><div><p class="eyebrow">ORDER CONFIRMED</p><h2>Thanks, Maya.</h2><p id="order-summary"></p></div><span class="order-number" id="order-number"></span></div>
     <div class="order-status"><span class="status-dot"></span><div><strong>Payment captured</strong><span>Receipt sent · Label created</span></div><strong id="captured"></strong></div>
-    <details class="refund-demo" open><summary>Refund simulator <span>STAFF DEMO</span></summary>
-      <p>A provider succeeded, but the response timed out. Retrying without an idempotency key can issue a second credit.</p>
-      <button class="secondary" id="refund">Simulate timeout and retry refund</button>
-      <div class="refund-result" id="refund-result" aria-live="polite"><span>No refund attempts yet</span></div>
-    </details>
+    <section class="refund-demo"><h3>Payment activity</h3>
+      <div class="refund-actions"><button class="secondary" id="refund">Refund</button><button class="secondary" id="retry-refund" disabled>Retry</button></div>
+      <div class="refund-result" id="refund-result" aria-live="polite"><span>No refunds issued</span></div>
+    </section>
   </section>
-  <footer><span>PARCEL &amp; PINE</span><span>Made for the PEACH architecture demo</span></footer>
+  <footer><span>PARCEL &amp; PINE</span><span>Thoughtful essentials, packed with care</span></footer>
   <script src="app.js"></script>
 </body>
 </html>
+
